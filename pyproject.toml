@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "home-credit-risk-ml"
 version = "0.1.0"
-description = "Educational scaffold for Home Credit default risk modeling."
+description = "Credit default risk modeling and scoring on the Home Credit data."
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [
@@ -22,9 +22,6 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 88

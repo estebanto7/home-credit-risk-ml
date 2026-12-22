@@ -14,10 +14,9 @@ for that prediction problem.
 
 ### Prediction objective
 
-The future model will predict the `TARGET` outcome for a loan application.
-This repository currently contains infrastructure and learning prompts only;
-it does not contain downloaded data, analyses, model results, or business
-findings.
+The model will predict the `TARGET` outcome of a loan application, using only what
+was known when the application was made. A second stage will turn the predictive
+work into a credit scoring system.
 
 ## Planned methodology
 
@@ -34,52 +33,30 @@ The project will be developed incrementally:
 ## Repository structure
 
 ```text
-├── .github/workflows/ci.yml       # Test and lint workflow
-├── data/
-│   ├── raw/                       # Original Kaggle files (not committed)
-│   ├── interim/                   # Temporary transformed data (not committed)
-│   └── processed/                 # Modeling-ready data (not committed)
-├── notebooks/                     # Guided stages of the analysis
-├── src/credit_risk/               # Reusable project code
-├── tests/                         # Lightweight automated checks
-├── reports/figures/               # Generated figures (not committed)
-├── docs/methodology.md            # Methodology notes and decisions
-├── pyproject.toml                 # Project metadata and dependencies
+├── data/raw/                  # Original Kaggle files (not committed)
+├── docs/                      # Data dictionary with the statistical type of each variable
+├── notebooks/01_ida.ipynb     # Initial data analysis
+├── src/credit_risk/           # Table profiling, run cache, paths and plot theme
+├── pyproject.toml             # Project metadata and dependencies
+├── uv.lock                    # Locked dependency versions
 └── README.md
 ```
 
+The profiling script writes its results to `models/runs/`, which is not committed.
+
 ## Local setup
 
-Python 3.11 is used for this project. From the repository root:
-
-### Windows PowerShell
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-```
-
-### macOS/Linux
+Python 3.11 and [uv](https://docs.astral.sh/uv/) are used. Download the data first
+(next section), then run from the repository root:
 
 ```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
+uv sync
+uv run python -m credit_risk.profile_tables
 ```
 
-To open the project in VS Code, install the Python and Jupyter extensions, then
-run `code .`. Select the `.venv` interpreter with **Python: Select Interpreter**
-and choose the same environment as the notebook kernel.
-
-Run the initial checks with:
-
-```bash
-pytest
-ruff check .
-```
+The script takes about two minutes. Then open `notebooks/01_ida.ipynb` in VS Code
+with the `.venv` interpreter and run all cells. Saving the figures as images needs
+Google Chrome.
 
 ## Dataset download
 
@@ -97,11 +74,11 @@ into `data/raw/`. Do not commit the files or Kaggle credentials; the project's
 - Fit preprocessing and feature engineering on training data only.
 - Keep raw data immutable and generated artifacts outside version control.
 - Use deterministic random seeds where a future analysis requires randomness.
-- Validate changes with automated tests and lint checks.
 
 ## Project status
 
 **In development**
 
-This is a scaffold for learning and implementation. No model performance,
-evaluation metrics, or completed analytical conclusions are claimed.
+The notebook covers the context of the problem and the unit of observation of each
+table. Its interpretation is still being written, and there are no modeling results
+yet.
